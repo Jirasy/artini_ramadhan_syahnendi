@@ -2,15 +2,14 @@
 <html lang="id" class="h-full">
  <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Racing Game</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;family=Rajdhani:wght@400;500;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="car.css">
+  <link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="car.css">
   <link rel="stylesheet" href="car2.css">
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
- </head>
+  <link rel="stylesheet" href="assets/arcade.css">
+</head>
  <body class="h-full">
   <div id="app" class="h-full w-full overflow-auto"><!-- MENU SCREEN -->
    <div id="menu-screen" class="h-full w-full" style="background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);"><!-- Stars background -->
@@ -90,6 +89,6 @@
    </div>
   </div>
   <script src="car.js"></script>
- <script src="car2.js"></script>
+   <script src="assets/arcade.js" defer></script>
 </body>
 </html>

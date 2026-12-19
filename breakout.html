@@ -1,37 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Breakout Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080b1c">
+  <title>Breakout — Arcade Brick Breaker</title>
+  <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="breakout.css">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="assets/arcade.css">
 </head>
-
 <body>
-  <h1>Breakout / Brick Breaker</h1>
+  <main class="bo-shell">
+    <header class="bo-top">
+      <a class="bo-title" href="index.html" aria-label="Kembali ke beranda" title="Kembali ke beranda">
+        <span class="bo-logo" aria-hidden="true"></span>
+        <div>
+          <h1>Breakout</h1>
+          <span class="bo-sub">Pecahkan semua bata, jangan sampai bola jatuh.</span>
+        </div>
+      </a>
+      <button class="bo-icon-btn" id="pauseBtn" type="button" aria-label="Jeda permainan" title="Jeda (P)" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+      </button>
+    </header>
 
-  <!-- Menu awal -->
-  <div id="menu">
-    <h2>Pilih Warna Paddle & Bola</h2>
-    <label>Paddle:</label>
-    <input type="color" id="paddleColor" value="#00ff00"><br><br>
-    <label>Bola:</label>
-    <input type="color" id="ballColor" value="#ffff00"><br><br>
-    <button onclick="startGame()">Mulai Game</button>
-  </div>
+    <section class="bo-hud" aria-label="Status permainan">
+      <div class="bo-stat">
+        <span>Skor</span>
+        <strong id="scoreDisplay">0</strong>
+      </div>
+      <div class="bo-stat">
+        <span>Rekor</span>
+        <strong id="bestDisplay">0</strong>
+      </div>
+      <div class="bo-stat">
+        <span>Level</span>
+        <strong id="levelDisplay">1</strong>
+      </div>
+      <div class="bo-stat bo-lives-stat">
+        <span>Nyawa</span>
+        <strong id="livesDisplay" aria-label="3 nyawa">♥♥♥</strong>
+      </div>
+    </section>
 
-  <!-- Canvas game -->
-  <canvas id="gameCanvas" style="display:none;"></canvas>
-  <p id="controls" style="display:none;">Controls: Arrow Keys (PC) | Tombol Virtual / Swipe (HP)</p>
+    <section class="bo-stage" id="stage">
+      <div class="bo-canvas-wrap">
+        <canvas id="gameCanvas" width="480" height="600" tabindex="0" aria-label="Area permainan Breakout. Geser paddle dengan jari, mouse, atau tombol arah."></canvas>
+        <div class="bo-toast" id="effectToast" aria-live="polite"></div>
+      </div>
 
-  <!-- Tombol Virtual (muncul hanya di HP) -->
-  <div class="controls" style="display:none;">
-    <button onclick="move(" LEFT")">⬅️</button>
-    <button onclick="move(" RIGHT")">➡️</button>
-  </div>
+      <div class="bo-overlay" id="overlay">
+        <div class="bo-panel" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+          <span class="bo-panel-kicker" id="overlayKicker">Arcade klasik</span>
+          <h2 id="overlayTitle">Siap memecahkan bata?</h2>
+          <p id="overlayText">Geser paddle untuk memantulkan bola. Setiap level lebih cepat dan lebih padat.</p>
+          <div class="bo-result" id="overlayResult" hidden></div>
+
+          <div class="bo-colors" id="colorOptions">
+            <label>Warna paddle
+              <input type="color" id="paddleColor" value="#39e6c3" aria-label="Warna paddle">
+            </label>
+            <label>Warna bola
+              <input type="color" id="ballColor" value="#ffd166" aria-label="Warna bola">
+            </label>
+          </div>
+
+          <div class="bo-tips" id="controlTips">
+            <span><b>HP</b> geser di layar</span>
+            <span><b>PC</b> mouse / ← → / A D</span>
+            <span><b>Spasi</b> lempar bola</span>
+          </div>
+
+          <div class="bo-panel-actions">
+            <button class="bo-btn bo-btn-primary" id="primaryBtn" type="button">Mulai main</button>
+            <button class="bo-btn bo-btn-ghost" id="secondaryBtn" type="button" hidden>Kembali ke menu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bo-bottom">
+      <p class="bo-hint" id="hintText">Tekan <kbd>Spasi</kbd> atau ketuk layar untuk melempar bola.</p>
+      <div class="bo-touch" aria-label="Kontrol sentuh">
+        <button type="button" id="leftBtn" aria-label="Geser paddle ke kiri">◀</button>
+        <button type="button" id="launchBtn">Lempar</button>
+        <button type="button" id="rightBtn" aria-label="Geser paddle ke kanan">▶</button>
+      </div>
+    </footer>
+  </main>
 
   <script src="breakout.js"></script>
+  <script src="assets/arcade.js" defer></script>
 </body>
-
 </html>

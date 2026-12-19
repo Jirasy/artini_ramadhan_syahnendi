@@ -3,16 +3,12 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Cocktail Time</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <script src="/_sdk/data_sdk.js"></script>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Lilita+One&amp;display=swap"
-    rel="stylesheet">
-  <style>
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <script src="vendor/lucide.min.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
     * {
       margin: 0;
       padding: 0;
@@ -954,6 +950,7 @@
       box-sizing: border-box;
     }
   </style>
+  <link rel="stylesheet" href="assets/arcade.css">
 </head>
 
 <body class="h-full">
@@ -1313,6 +1310,36 @@
           class="menu-btn px-8 py-3 rounded-xl font-bold text-white"
           style="background:linear-gradient(135deg,#FF6EC7,#FF3399)" onclick="continuePlaying()"> Continue </button>
       </div>
+    <script>
+      // Local stand-ins for the removed Cloudflare SDKs so scores save on this device.
+      if (!window.elementSdk) window.elementSdk = { init: function () {}, setConfig: function () {} };
+      if (!window.dataSdk) {
+        (function () {
+          var KEY = 'aletha_scores';
+          var handler = null;
+          function read() {
+            try { var list = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(list) ? list : []; }
+            catch (e) { return []; }
+          }
+          window.dataSdk = {
+            init: async function (h) {
+              handler = h;
+              if (handler && handler.onDataChanged) handler.onDataChanged(read());
+              return { isOk: true };
+            },
+            create: async function (record) {
+              try {
+                var list = read();
+                list.push(Object.assign({}, record, { id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }));
+                localStorage.setItem(KEY, JSON.stringify(list.slice(-100)));
+                if (handler && handler.onDataChanged) handler.onDataChanged(read());
+                return { isOk: true };
+              } catch (e) { return { isOk: false }; }
+            }
+          };
+        })();
+      }
+    </script>
     </div>
     <script>
       // ====== GAME DATA ======
@@ -1976,7 +2003,7 @@
       });
     </script>
   </div>
-  <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9dd3057f40c4678e',t:'MTc3MzY1NjM4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+<script src="assets/arcade.js" defer></script>
 </body>
 
 </html>

@@ -1,33 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Maze Escape</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf3e4">
+  <title>Maze Escape — Cari Jalan Keluar</title>
+  <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="maze.css">
+  <link rel="stylesheet" href="assets/arcade.css">
 </head>
 <body>
-  <h1>Maze Escape</h1>
-  <p>Gunakan arrow keys atau tombol arah di layar!</p>
+  <main class="mz-shell">
+    <header class="mz-top">
+      <a class="mz-title" href="index.html" aria-label="Kembali ke beranda" title="Kembali ke beranda">
+        <span class="mz-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6h4V4h6v16h-6v-6h-4v6H4z"/></svg>
+        </span>
+        <div>
+          <h1>Maze Escape</h1>
+          <span class="mz-sub">Temukan jalan keluar dari labirin.</span>
+        </div>
+      </a>
+      <button class="mz-new" id="restartBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <span>Labirin baru</span>
+      </button>
+    </header>
 
-  <div id="game-board"></div>
-  <p id="status"></p>
+    <section class="mz-stats" aria-label="Statistik permainan">
+      <div class="mz-stat"><span>Langkah</span><strong id="steps">0</strong></div>
+      <div class="mz-stat"><span>Waktu</span><strong id="time">0<small>s</small></strong></div>
+      <div class="mz-stat"><span>Skor</span><strong id="score">1000</strong></div>
+      <div class="mz-stat mz-stat-best"><span>Rekor</span><strong id="best">0</strong></div>
+    </section>
 
-  <div id="info">
-    <p id="steps">Langkah: 0</p>
-    <p id="time">Waktu: 0 detik</p>
-    <p id="score">Score: 0</p>
-  </div>
+    <section class="mz-stage" aria-label="Labirin">
+      <div id="game-board" role="img" aria-label="Labirin 21 kali 21. Posisi pemain dan pintu keluar ditandai."></div>
+      <div class="mz-win" id="winPanel" hidden>
+        <div class="mz-win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+          <span class="mz-kicker" id="winKicker">Keluar!</span>
+          <h2 id="winTitle">Kamu menemukan jalan keluar</h2>
+          <div class="mz-win-score"><strong id="winScore">0</strong><span>skor</span></div>
+          <p id="winDetail"></p>
+          <button class="mz-btn mz-btn-primary" id="winAgainBtn" type="button">Main labirin baru</button>
+        </div>
+      </div>
+    </section>
 
-  <!-- Tombol arah untuk HP -->
-  <div id="controls">
-    <button onclick="movePlayer(0,-1)">⬆️</button><br>
-    <button onclick="movePlayer(-1,0)">⬅️</button>
-    <button onclick="movePlayer(1,0)">➡️</button><br>
-    <button onclick="movePlayer(0,1)">⬇️</button>
-  </div>
+    <p class="mz-status" id="status" aria-live="polite">Geser di labirin, tekan tombol arah, atau pakai WASD.</p>
 
-  <button id="restartBtn">Generate Maze Baru</button>
+    <div class="mz-pad" aria-label="Tombol arah">
+      <button type="button" class="mz-key mz-up" data-dir="up" aria-label="Atas">▲</button>
+      <button type="button" class="mz-key mz-left" data-dir="left" aria-label="Kiri">◀</button>
+      <button type="button" class="mz-key mz-down" data-dir="down" aria-label="Bawah">▼</button>
+      <button type="button" class="mz-key mz-right" data-dir="right" aria-label="Kanan">▶</button>
+    </div>
+  </main>
 
   <script src="maze.js"></script>
+  <script src="assets/arcade.js" defer></script>
 </body>
 </html>

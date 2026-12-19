@@ -261,3 +261,6 @@ body {
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(233,69,96,0.3); border-radius: 3px; }
+
+/* Tailwind's .hidden must win over the overlay's display:flex */
+.hidden { display: none !important; }

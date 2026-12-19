@@ -603,6 +603,39 @@ const dataHandler = {
   }
 };
 
+// Local replacement for the old Cloudflare data/element SDKs:
+// leaderboard entries are stored on this device instead of a removed backend.
+window.elementSdk = window.elementSdk || { init() {}, setConfig() {} };
+window.dataSdk = window.dataSdk || (() => {
+  const KEY = 'bb_leaderboard';
+  let handler = null;
+  const read = () => {
+    try {
+      const list = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  };
+  return {
+    async init(h) {
+      handler = h;
+      if (handler && handler.onDataChanged) handler.onDataChanged(read());
+    },
+    async create(record) {
+      try {
+        const list = read();
+        list.push(Object.assign({}, record, {
+          id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
+        }));
+        localStorage.setItem(KEY, JSON.stringify(list.slice(-999)));
+        if (handler && handler.onDataChanged) handler.onDataChanged(read());
+        return { isOk: true };
+      } catch (e) {
+        return { isOk: false };
+      }
+    }
+  };
+})();
+
 // ===== ELEMENT SDK =====
 const defaultConfig = {
   game_title: 'Block Blast',
