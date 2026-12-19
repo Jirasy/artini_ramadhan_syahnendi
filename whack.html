@@ -1,31 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Whack-a-Mole</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf3e4">
+  <title>Whack-a-Mole — Tangkap Si Tikus Tanah</title>
+  <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="whack.css">
+  <link rel="stylesheet" href="assets/arcade.css">
 </head>
 <body>
-  <h1>Whack-a-Mole</h1>
-  <p>Ketuk/klik mole secepat mungkin!</p>
-  
-  <div id="score">Score: 0</div>
-  <div id="timer">Time: 30</div>
-  
-  <div id="controls">
-    <label for="difficulty">Difficulty: </label>
-    <select id="difficulty">
-      <option value="1200">Easy</option>
-      <option value="800" selected>Medium</option>
-      <option value="500">Hard</option>
-    </select>
-    <button id="startBtn">Start / Restart</button>
-  </div>
-  
-  <div id="game-board"></div>
-  
-  <p id="status"></p>
-  
+  <main class="wk-shell">
+    <header class="wk-top">
+      <a class="wk-title" href="index.html" aria-label="Kembali ke beranda" title="Kembali ke beranda">
+        <span class="wk-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20V9a5 5 0 0 1 10 0v11"/><circle cx="10" cy="10.5" r="1" fill="currentColor"/><circle cx="14" cy="10.5" r="1" fill="currentColor"/><path d="M11 14h2"/></svg>
+        </span>
+        <div>
+          <h1>Whack-a-Mole</h1>
+          <span class="wk-sub">Ketuk tikus tanah sebelum sembunyi.</span>
+        </div>
+      </a>
+    </header>
+
+    <section class="wk-stats" aria-label="Statistik permainan">
+      <div class="wk-stat"><span>Skor</span><strong id="score">0</strong></div>
+      <div class="wk-stat"><span>Waktu</span><strong id="timer">30<small>s</small></strong></div>
+      <div class="wk-stat"><span>Kombo</span><strong id="combo">×0</strong></div>
+      <div class="wk-stat wk-stat-best"><span>Rekor</span><strong id="best">0</strong></div>
+    </section>
+
+    <div class="wk-timebar" aria-hidden="true"><i id="timeFill"></i></div>
+
+    <section class="wk-controls" aria-label="Pengaturan permainan">
+      <div class="wk-levels" role="radiogroup" aria-label="Tingkat kesulitan">
+        <button type="button" class="wk-chip" data-speed="1200" role="radio" aria-checked="false">Santai</button>
+        <button type="button" class="wk-chip is-active" data-speed="800" role="radio" aria-checked="true">Normal</button>
+        <button type="button" class="wk-chip" data-speed="500" role="radio" aria-checked="false">Kilat</button>
+      </div>
+      <button type="button" class="wk-start" id="startBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg>
+        <span id="startLabel">Mulai</span>
+      </button>
+    </section>
+
+    <section class="wk-stage" aria-label="Papan permainan">
+      <div id="game-board"></div>
+      <div class="wk-overlay" id="resultPanel" hidden>
+        <div class="wk-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+          <span class="wk-kicker" id="resultKicker">Waktu habis</span>
+          <h2 id="resultTitle">Main lagi, yuk!</h2>
+          <div class="wk-result-score"><strong id="resultScore">0</strong><span>poin</span></div>
+          <p id="resultDetail"></p>
+          <button class="wk-btn" id="againBtn" type="button">Main lagi</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="wk-status" id="status" aria-live="polite">Pilih tingkat kesulitan lalu tekan Mulai.</p>
+
+    <p class="wk-legend">
+      <span><i class="wk-dot wk-dot-normal"></i>Tikus biasa +1</span>
+      <span><i class="wk-dot wk-dot-gold"></i>Tikus emas +3</span>
+    </p>
+  </main>
+
   <script src="whack.js"></script>
+  <script src="assets/arcade.js" defer></script>
 </body>
 </html>

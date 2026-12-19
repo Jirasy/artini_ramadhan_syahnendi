@@ -1,89 +1,134 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#f0f4f8">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <title>Typing Game Indonesia</title>
-    <link rel="stylesheet" href="typing.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf3e4">
+  <title>Typing Game — Ketik Cepat, Kejar Skor</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="typing.css">
+  <link rel="stylesheet" href="assets/arcade.css">
 </head>
-
 <body>
+  <main class="ty-shell">
+    <header class="ty-top">
+      <a class="ty-brand" href="index.html" aria-label="Kembali ke beranda" title="Kembali ke beranda">
+        <span class="ty-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/></svg>
+        </span>
+        <span class="ty-brand-text">
+          <h1>Typing Game</h1>
+          <span class="ty-sub">Ketik cepat, raih skor.</span>
+        </span>
+      </a>
+      <div class="ty-best-badge" aria-label="Rekor skor">
+        <span>Rekor</span>
+        <strong id="topBest">0</strong>
+      </div>
+    </header>
 
     <!-- ===== LAYAR MENU ===== -->
-    <div id="menu" class="screen active">
-        <h1>⌨️ Typing Game</h1>
-        <p class="subtitle">Pilih tingkat kesulitan:</p>
+    <section id="menu" class="ty-screen is-active" aria-labelledby="menuTitle">
+      <span class="ty-kicker">Pemanasan jari</span>
+      <h2 id="menuTitle">Pilih tingkat kesulitan</h2>
+      <p class="ty-lead">Ketik kata yang muncul sebelum waktunya habis. Makin panjang kata, makin besar skornya.</p>
 
-        <button class="level-btn easy" onclick="startGame('easy')">
-            🟢 Mudah &mdash; Kata Pendek
+      <div class="ty-levels">
+        <button class="ty-level ty-level-easy" type="button" data-level="easy">
+          <span class="ty-level-head">
+            <i class="ty-dot ty-dot-easy" aria-hidden="true"></i>
+            <span class="ty-level-name">Mudah</span>
+            <span class="ty-level-time">60 detik</span>
+          </span>
+          <span class="ty-level-desc">Kata pendek sehari-hari, cocok untuk pemanasan.</span>
+          <span class="ty-level-best">Rekor <b data-best="easy">0</b></span>
         </button>
-        <button class="level-btn medium" onclick="startGame('medium')">
-            🟡 Sedang &mdash; Kata Sedang
+
+        <button class="ty-level ty-level-medium" type="button" data-level="medium">
+          <span class="ty-level-head">
+            <i class="ty-dot ty-dot-medium" aria-hidden="true"></i>
+            <span class="ty-level-name">Sedang</span>
+            <span class="ty-level-time">75 detik</span>
+          </span>
+          <span class="ty-level-desc">Kata yang lebih panjang dan sedikit menjebak.</span>
+          <span class="ty-level-best">Rekor <b data-best="medium">0</b></span>
         </button>
-        <button class="level-btn hard" onclick="startGame('hard')">
-            🔴 Sulit &mdash; Kata Panjang
+
+        <button class="ty-level ty-level-hard" type="button" data-level="hard">
+          <span class="ty-level-head">
+            <i class="ty-dot ty-dot-hard" aria-hidden="true"></i>
+            <span class="ty-level-name">Sulit</span>
+            <span class="ty-level-time">90 detik</span>
+          </span>
+          <span class="ty-level-desc">Kata panjang yang bikin jari kerja keras.</span>
+          <span class="ty-level-best">Rekor <b data-best="hard">0</b></span>
         </button>
-    </div>
+      </div>
 
-    <!-- ===== LAYAR GAME ===== -->
-    <div id="game" class="screen">
+      <p class="ty-hint">Di ponsel, papan ketik akan muncul otomatis setelah level dipilih.</p>
+    </section>
 
-        <!-- Statistik atas -->
-        <div class="info-bar">
-            <div class="stat-card">
-                <div class="stat-label">Waktu</div>
-                <div class="stat-val" id="time">60</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Skor</div>
-                <div class="stat-val" id="score">0</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Streak</div>
-                <div class="stat-val" id="streak">0</div>
-            </div>
-        </div>
+    <!-- ===== LAYAR PERMAINAN ===== -->
+    <section id="game" class="ty-screen" aria-label="Area permainan mengetik">
+      <div class="ty-stats">
+        <div class="ty-stat"><span>Waktu</span><strong id="time">60</strong></div>
+        <div class="ty-stat ty-stat-score"><span>Skor</span><strong id="score">0</strong></div>
+        <div class="ty-stat"><span>Kombo</span><strong id="streak">0</strong></div>
+      </div>
 
-        <!-- Timer bar -->
-        <div id="timer-bar-wrap">
-            <div id="timer-bar"></div>
-        </div>
+      <div class="ty-timer" aria-hidden="true"><i id="timer-bar"></i></div>
 
-        <!-- Kata yang harus diketik -->
-        <div class="word-display" id="current-word">—</div>
+      <div class="ty-stage">
+        <span class="ty-stage-label" id="stageLevel">Mudah</span>
+        <div class="ty-word" id="current-word" aria-live="polite" aria-label="Kata yang harus diketik">—</div>
+        <p class="ty-word-meta" id="wordMeta">Kata 1</p>
+      </div>
 
-        <!-- Input ketik -->
+      <div class="ty-input-row">
         <input
-            type="text"
-            id="word-input"
-            placeholder="Ketik di sini..."
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            spellcheck="false"
+          type="text"
+          id="word-input"
+          placeholder="Ketik di sini..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="done"
+          aria-label="Ketik kata yang muncul"
         >
+        <button type="button" id="skipBtn" class="ty-skip" title="Lewati kata (Enter)">Lewati</button>
+      </div>
 
-        <!-- Pesan feedback -->
-        <div class="message" id="message"></div>
+      <p class="ty-message" id="message" aria-live="polite"></p>
 
-    </div>
+      <button type="button" id="quitBtn" class="ty-quit">Kembali ke menu</button>
+    </section>
 
-    <!-- ===== LAYAR GAME OVER ===== -->
-    <div id="game-over" class="screen">
-        <h1>Waktu Habis!</h1>
-        <div class="final-label">Skor akhir kamu</div>
-        <div class="final-score-big" id="final-score">0</div>
-        <div class="result-detail" id="result-detail"></div>
-        <div class="divider"></div>
-        <button class="back-btn" onclick="showMenu()">↩ Main Lagi</button>
-    </div>
+    <!-- ===== LAYAR SELESAI ===== -->
+    <section id="game-over" class="ty-screen" aria-labelledby="overTitle">
+      <span class="ty-kicker" id="overKicker">Waktu habis</span>
+      <h2 id="overTitle">Hasil latihanmu</h2>
 
-    <script src="typing.js"></script>
+      <div class="ty-final">
+        <strong id="final-score">0</strong>
+        <span>poin</span>
+      </div>
+      <p class="ty-rating" id="final-rating"></p>
+
+      <div class="ty-result-grid">
+        <div><span>Kata benar</span><strong id="final-words">0</strong></div>
+        <div><span>Akurasi</span><strong id="final-accuracy">0%</strong></div>
+        <div><span>Kombo terbaik</span><strong id="final-streak">0</strong></div>
+      </div>
+
+      <p class="ty-best-line" id="final-best"></p>
+
+      <button type="button" class="ty-btn ty-btn-primary" id="againBtn">Main lagi</button>
+      <button type="button" class="ty-btn ty-btn-ghost" id="menuBtn">Pilih level lain</button>
+    </section>
+  </main>
+
+  <script src="typing.js"></script>
+  <script src="assets/arcade.js" defer></script>
 </body>
-
 </html>

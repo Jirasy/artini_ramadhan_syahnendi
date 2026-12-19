@@ -1,33 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Tetris</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d1f">
+  <title>Tetris — Susun Balok, Pecahkan Rekor</title>
+  <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="tetris.css">
+  <link rel="stylesheet" href="assets/arcade.css">
 </head>
 <body>
-  <h1>Tetris Game</h1>
-  <canvas id="tetris" width="200" height="400"></canvas>
+  <main class="tt-shell">
+    <header class="tt-top">
+      <a class="tt-title" href="index.html" aria-label="Kembali ke beranda" title="Kembali ke beranda">
+        <span class="tt-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" opacity=".55"/><rect x="8" y="13" width="8" height="8" rx="2"/><rect x="18" y="13" width="3" height="8" rx="1.2" opacity=".35"/></svg>
+        </span>
+        <div>
+          <h1>Tetris</h1>
+          <span class="tt-sub">Susun rapi, bersihkan baris.</span>
+        </div>
+      </a>
+      <button class="tt-icon-btn" id="pauseBtn" type="button" aria-label="Jeda permainan" title="Jeda (P)" disabled>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+      </button>
+    </header>
 
-  <div id="info">
-    <p id="score">Score: 0</p>
-    <p id="level">Level: 1</p>
-    <p>Next Piece:</p>
-    <canvas id="preview" width="80" height="80"></canvas>
-  </div>
+    <section class="tt-game" aria-label="Area permainan Tetris">
+      <div class="tt-board-wrap">
+        <canvas id="board" width="300" height="600" tabindex="0" aria-label="Papan Tetris 10 kolom dan 20 baris."></canvas>
+        <div class="tt-overlay" id="overlay">
+          <div class="tt-panel" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+            <span class="tt-kicker" id="overlayKicker">Puzzle klasik</span>
+            <h2 id="overlayTitle">Susun, hapus, ulangi.</h2>
+            <p id="overlayText">Bersihkan baris tanpa membuat tumpukan menyentuh atap.</p>
+            <div class="tt-over-result" id="overlayResult" hidden></div>
+            <button class="tt-btn tt-btn-primary" id="primaryBtn" type="button">Mulai main</button>
+            <button class="tt-btn tt-btn-ghost" id="secondaryBtn" type="button" hidden>Ulangi</button>
+          </div>
+        </div>
+      </div>
 
-  <p>Controls: ⬅️ ➡️ ⬆️ ⬇️ | Z = rotate CCW | Space = hard drop</p>
+      <aside class="tt-side" aria-label="Skor dan potongan berikutnya">
+        <div class="tt-score-card">
+          <span>Skor</span>
+          <strong id="scoreDisplay">0</strong>
+          <small>Rekor <b id="bestDisplay">0</b></small>
+        </div>
 
-  <!-- Virtual Controls -->
-  <div class="controls">
-    <button onclick="playerMove(-1)">⬅️</button>
-    <button onclick="playerRotate(1)">⤴️</button>
-    <button onclick="playerMove(1)">➡️</button>
-    <button onclick="playerDrop()">⬇️</button>
-    <button onclick="playerRotate(-1)">⤵️</button>
-    <button onclick="hardDrop()">⏬</button>
-  </div>
+        <div class="tt-minis">
+          <div class="tt-mini tt-mini-next">
+            <span>Berikutnya</span>
+            <canvas id="next" width="100" height="210" aria-label="Tiga potongan berikutnya"></canvas>
+          </div>
+          <div class="tt-mini tt-mini-hold">
+            <span>Simpan</span>
+            <canvas id="hold" width="100" height="80" aria-label="Potongan yang disimpan"></canvas>
+          </div>
+        </div>
+
+        <div class="tt-levels">
+          <div><span>Level</span><strong id="levelDisplay">1</strong></div>
+          <div><span>Baris</span><strong id="linesDisplay">0</strong></div>
+        </div>
+
+        <p class="tt-keys">
+          <b>PC</b> ← → gerak · ↑ putar · ↓ turun · <kbd>Space</kbd> jatuh · <kbd>C</kbd> simpan · <kbd>P</kbd> jeda
+        </p>
+      </aside>
+    </section>
+
+    <section class="tt-touch" aria-label="Kontrol sentuh">
+      <button type="button" class="tt-tbtn tt-hold-btn" id="btnHold"><b>Simpan</b><small>C</small></button>
+      <button type="button" class="tt-tbtn" id="btnRotL" aria-label="Putar ke kiri"><b>↺</b><small>Putar</small></button>
+      <button type="button" class="tt-tbtn" id="btnRotR" aria-label="Putar ke kanan"><b>↻</b><small>Putar</small></button>
+      <button type="button" class="tt-tbtn tt-accent" id="btnHard" aria-label="Jatuhkan langsung"><b>⤓</b><small>Jatuh</small></button>
+      <button type="button" class="tt-tbtn" id="btnLeft" aria-label="Geser kiri"><b>◀</b><small>Kiri</small></button>
+      <button type="button" class="tt-tbtn" id="btnDown" aria-label="Turun satu baris"><b>▼</b><small>Turun</small></button>
+      <button type="button" class="tt-tbtn" id="btnRight" aria-label="Geser kanan"><b>▶</b><small>Kanan</small></button>
+    </section>
+  </main>
 
   <script src="tetris.js"></script>
+  <script src="assets/arcade.js" defer></script>
 </body>
 </html>
